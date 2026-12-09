@@ -11,7 +11,10 @@ import sys
 import tempfile
 
 here=Path(__file__).resolve().parent
-base, fsx, output=map(lambda v: Path(v).resolve(),sys.argv[1:])
+if len(sys.argv) not in (4, 5):
+    sys.exit('usage: build_image.py BASE_INITRD FSX NEW_INITRD [GUEST_SCRIPT]')
+base, fsx, output=map(lambda v: Path(v).resolve(),sys.argv[1:4])
+guest_script = Path(sys.argv[4]) if len(sys.argv) == 5 else here/'guest.sh'
 with tempfile.TemporaryDirectory(dir=output.parent) as temp:
     root=Path(temp)
     (root/'bin').mkdir()
@@ -29,13 +32,14 @@ with tempfile.TemporaryDirectory(dir=output.parent) as temp:
             shutil.copy2(lib,target)
     subprocess.run(['cc','-Wall','-Wextra','-Werror','-O2','-static',here.parent/'extents.c',
                     '-o',root/'bin/extents'],check=True)
-    shutil.copy2(here/'guest.sh',root/'bin/test-guest')
+    shutil.copy2(guest_script,root/'bin/test-guest')
     # Generate both the input trace and expected logical file bytes outside the VM.
     pattern=random.Random(0x6536).randbytes(768*1024)
     image=bytearray(pattern*32)
     expected={}
     def digest(b): return hashlib.sha256(b).hexdigest()
     expected['snap0/guest.raw']=digest(image)
+    vm_hashes = dict(expected)
     for generation in (1,2,3):
         rng=random.Random(12000+generation)
         ops=[]
@@ -46,9 +50,13 @@ with tempfile.TemporaryDirectory(dir=output.parent) as temp:
             image[block*4096:(block+1)*4096]=bytes([value])*4096
             if (i+1)%32==0: ops.append('fsync')
         (data/f'vm{generation}').write_text('\n'.join(ops)+'\n')
+        vm_hashes[f'snap{generation}/guest.raw'] = digest(image)
         if generation!=2:
-            expected[f'snap{generation}/guest.raw']=digest(image)
+            expected[f'snap{generation}/guest.raw']=vm_hashes[f'snap{generation}/guest.raw']
     expected['live/guest.raw']=digest(image)
+    if len(sys.argv) == 5:
+        vm_hashes['live/guest.raw'] = expected['live/guest.raw']
+        (data/'headroom-sha').write_text(''.join(f'{h}  {p}\n' for p,h in vm_hashes.items()))
     for generation in (0,1,3):
         expected[f'snap{generation}/backup.blob']=digest(pattern[:(generation+1)*131072])
     expected['live/backup.blob']=digest(pattern[:4*131072])
