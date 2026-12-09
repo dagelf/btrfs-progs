@@ -1,0 +1,496 @@
+{
+  "kernel_base": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+  "kernel_candidate": "170b901cc473187ec2cee77dd02499476ea2e5de",
+  "mkfs_base": "b441721ceefcd4a5e0e6a00e2e69982e14134b74",
+  "mkfs_candidate": "2bf8a96ab5271f17b4cf1be7fe867c41628bf8b2",
+  "qemu": "11.1.4",
+  "accelerator": "KVM",
+  "runs": {
+    "baseline4": {
+      "kernel": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "mkfs": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "guest": "bb37b53520b6699a6467e9c7da711cc7f9e2d9a44d0466cf81622c6129df4c94",
+      "devices": 4,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        }
+      ],
+      "elapsed_seconds": 111.277,
+      "cpu_seconds": 19.568,
+      "acknowledged_bulk_files": 61,
+      "acknowledged_vm_generations": 0,
+      "raw_used_at_bulk_enospc": 1740275712,
+      "bulk_bytes_raid6_raid1c3": [
+        767557632,
+        0
+      ],
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 134217728
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 911736832,
+          "used": 868220928
+        }
+      },
+      "statfs_available_at_bulk_enospc": 43515904,
+      "device_unallocated": [
+        81002496,
+        1048576,
+        1048576,
+        1048576
+      ]
+    },
+    "baseline5": {
+      "kernel": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "mkfs": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "guest": "bb37b53520b6699a6467e9c7da711cc7f9e2d9a44d0466cf81622c6129df4c94",
+      "devices": 5,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        }
+      ],
+      "elapsed_seconds": 83.486,
+      "cpu_seconds": 16.144,
+      "acknowledged_bulk_files": 51,
+      "acknowledged_vm_generations": 0,
+      "raw_used_at_bulk_enospc": 1240711168,
+      "bulk_bytes_raid6_raid1c3": [
+        641728512,
+        0
+      ],
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 201326592
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 776994816,
+          "used": 742391808
+        }
+      },
+      "statfs_available_at_bulk_enospc": 34603008,
+      "device_unallocated": [
+        277872640,
+        277872640,
+        1048576,
+        1048576,
+        1048576
+      ]
+    },
+    "candidate4": {
+      "kernel": "0c5ca1489aaefbeee693e7d1d75349c731b0531d0b46a6edd133abfa360ff0b1",
+      "mkfs": "846fa183cb036ce83ca428699e05683c50cdeabf956e8861eb2c5aa28fcb98d0",
+      "guest": "bb37b53520b6699a6467e9c7da711cc7f9e2d9a44d0466cf81622c6129df4c94",
+      "devices": 4,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        },
+        {
+          "name": "verify-01",
+          "status": "pass"
+        },
+        {
+          "name": "verify-02",
+          "status": "pass"
+        },
+        {
+          "name": "verify-03",
+          "status": "pass"
+        },
+        {
+          "name": "verify-12",
+          "status": "pass"
+        },
+        {
+          "name": "verify-13",
+          "status": "pass"
+        },
+        {
+          "name": "verify-23",
+          "status": "pass"
+        },
+        {
+          "name": "fragment",
+          "status": "pass"
+        }
+      ],
+      "elapsed_seconds": 699.879,
+      "cpu_seconds": 172.196,
+      "acknowledged_bulk_files": 53,
+      "acknowledged_vm_generations": 3,
+      "raw_used_at_bulk_enospc": 1538555904,
+      "bulk_bytes_raid6_raid1c3": [
+        666894336,
+        0
+      ],
+      "fragmented_refill_extents": 42,
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 134217728,
+        "RAID1C3": 71565312
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 768606208,
+          "used": 767557632
+        },
+        "RAID1C3": {
+          "size": 71565312,
+          "used": 0
+        }
+      },
+      "statfs_available_at_bulk_enospc": 71913472,
+      "device_unallocated": [
+        152567808,
+        1048576,
+        1048576,
+        1048576
+      ]
+    },
+    "candidate5": {
+      "kernel": "0c5ca1489aaefbeee693e7d1d75349c731b0531d0b46a6edd133abfa360ff0b1",
+      "mkfs": "846fa183cb036ce83ca428699e05683c50cdeabf956e8861eb2c5aa28fcb98d0",
+      "guest": "bb37b53520b6699a6467e9c7da711cc7f9e2d9a44d0466cf81622c6129df4c94",
+      "devices": 5,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        },
+        {
+          "name": "verify-01",
+          "status": "pass"
+        },
+        {
+          "name": "verify-02",
+          "status": "pass"
+        },
+        {
+          "name": "verify-03",
+          "status": "pass"
+        },
+        {
+          "name": "verify-04",
+          "status": "pass"
+        },
+        {
+          "name": "verify-12",
+          "status": "pass"
+        },
+        {
+          "name": "verify-13",
+          "status": "pass"
+        },
+        {
+          "name": "verify-14",
+          "status": "pass"
+        },
+        {
+          "name": "verify-23",
+          "status": "pass"
+        },
+        {
+          "name": "verify-24",
+          "status": "pass"
+        },
+        {
+          "name": "verify-34",
+          "status": "pass"
+        },
+        {
+          "name": "fragment",
+          "status": "pass"
+        }
+      ],
+      "elapsed_seconds": 877.483,
+      "cpu_seconds": 211.051,
+      "acknowledged_bulk_files": 31,
+      "acknowledged_vm_generations": 3,
+      "raw_used_at_bulk_enospc": 820494336,
+      "bulk_bytes_raid6_raid1c3": [
+        390070272,
+        0
+      ],
+      "fragmented_refill_extents": 4,
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 201326592,
+        "RAID1C3": 89456640
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 503316480,
+          "used": 490733568
+        },
+        "RAID1C3": {
+          "size": 89456640,
+          "used": 0
+        }
+      },
+      "statfs_available_at_bulk_enospc": 95420416,
+      "device_unallocated": [
+        369098752,
+        369098752,
+        2818048,
+        2818048,
+        2818048
+      ]
+    },
+    "seeded-baseline": {
+      "kernel": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "mkfs": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "guest": "11d161bf31cf2755c7b57756162f41a247a57c25cfc143150addc3962e94e253",
+      "devices": 4,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        }
+      ],
+      "seed_mirror": true,
+      "elapsed_seconds": 65.601,
+      "cpu_seconds": 15.702,
+      "acknowledged_bulk_files": 50,
+      "acknowledged_vm_generations": 1,
+      "raw_used_at_bulk_enospc": 1616576512,
+      "bulk_bytes_raid6_raid1c3": [
+        478150656,
+        150994944
+      ],
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 134217728
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 603979776,
+          "used": 578945024
+        },
+        "RAID1C3": {
+          "size": 153878528,
+          "used": 151781376
+        }
+      },
+      "statfs_available_at_bulk_enospc": 10440704,
+      "device_unallocated": [
+        81002496,
+        1048576,
+        154927104,
+        1048576
+      ]
+    },
+    "seeded-candidate": {
+      "kernel": "0c5ca1489aaefbeee693e7d1d75349c731b0531d0b46a6edd133abfa360ff0b1",
+      "mkfs": "846fa183cb036ce83ca428699e05683c50cdeabf956e8861eb2c5aa28fcb98d0",
+      "guest": "11d161bf31cf2755c7b57756162f41a247a57c25cfc143150addc3962e94e253",
+      "devices": 4,
+      "bytes_per_device": 536870912,
+      "quota": [
+        "25000",
+        "100000"
+      ],
+      "guest_vcpus": 1,
+      "nice": 15,
+      "cases": [
+        {
+          "name": "fill",
+          "status": "pass"
+        },
+        {
+          "name": "verify-all",
+          "status": "pass"
+        }
+      ],
+      "seed_mirror": true,
+      "elapsed_seconds": 67.991,
+      "cpu_seconds": 16.206,
+      "acknowledged_bulk_files": 53,
+      "acknowledged_vm_generations": 3,
+      "raw_used_at_bulk_enospc": 1541275648,
+      "bulk_bytes_raid6_raid1c3": [
+        666894336,
+        0
+      ],
+      "complete": true,
+      "initial_data_profiles": {
+        "RAID6": 134217728,
+        "RAID1C3": 71565312
+      },
+      "data_at_bulk_enospc": {
+        "RAID6": {
+          "size": 768606208,
+          "used": 767688704
+        },
+        "RAID1C3": {
+          "size": 71565312,
+          "used": 786432
+        }
+      },
+      "statfs_available_at_bulk_enospc": 71081984,
+      "device_unallocated": [
+        152567808,
+        1048576,
+        1048576,
+        1048576
+      ]
+    }
+  },
+  "formatter_controls": {
+    "baseline-128": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "baseline-192": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "baseline-256": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "baseline-384": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "baseline-512": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "baseline-96": {
+      "error": "minimum size for each btrfs device is 131072000"
+    },
+    "candidate-128": {
+      "error": "not enough free space to allocate chunk"
+    },
+    "candidate-16G": {
+      "data_profiles": {
+        "RAID6": "2.00GiB",
+        "RAID1C3": "1.00GiB"
+      }
+    },
+    "candidate-192": {
+      "data_profiles": {
+        "RAID6": "128.00MiB",
+        "RAID1C3": "64.00MiB"
+      }
+    },
+    "candidate-1T": {
+      "data_profiles": {
+        "RAID6": "2.00GiB",
+        "RAID1C3": "1.00GiB"
+      }
+    },
+    "candidate-256": {
+      "data_profiles": {
+        "RAID6": "128.00MiB",
+        "RAID1C3": "64.00MiB"
+      }
+    },
+    "candidate-2G": {
+      "data_profiles": {
+        "RAID6": "409.50MiB",
+        "RAID1C3": "273.06MiB"
+      }
+    },
+    "candidate-384": {
+      "data_profiles": {
+        "RAID6": "128.00MiB",
+        "RAID1C3": "64.00MiB"
+      }
+    },
+    "candidate-512": {
+      "data_profiles": {
+        "RAID6": "128.00MiB",
+        "RAID1C3": "68.25MiB"
+      }
+    },
+    "candidate-96": {
+      "error": "minimum size for each btrfs device is 131072000"
+    },
+    "plain-raid1c3": {
+      "data_profiles": {
+        "RAID1C3": "68.25MiB"
+      }
+    },
+    "plain-raid6": {
+      "data_profiles": {
+        "RAID6": "128.00MiB"
+      }
+    },
+    "plain-single": {
+      "data_profiles": {
+        "single": "8.00MiB"
+      }
+    }
+  },
+  "superseded_harness_trial": "Before the paired runs, an xfs_io termcap message was treated as a write error. Its guest console is included separately and it is excluded from the comparisons.",
+  "guest_console_archive_sha256": "78361ed8cd47c032d276db5518ed4ebe70f0bd3b7a7aeede628c91d9b3ac9c65"
+}
