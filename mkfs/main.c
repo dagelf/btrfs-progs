@@ -620,7 +620,7 @@ static bool is_temp_block_group(struct extent_buffer *node,
 	case BTRFS_BLOCK_GROUP_DATA:
 	case BTRFS_BLOCK_GROUP_DATA | BTRFS_BLOCK_GROUP_METADATA:
 		data_profile &= BTRFS_BLOCK_GROUP_PROFILE_MASK;
-		if (flag_profile != data_profile)
+		if (flag_profile != data_profile && !(flag_profile & data_profile))
 			return true;
 		break;
 	case BTRFS_BLOCK_GROUP_METADATA:
@@ -1526,6 +1526,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 	pthread_t *t_prepare = NULL;
 	struct prepare_device_progress *prepare_ctx = NULL;
 	struct mkfs_allocation allocation = { 0 };
+	struct mkfs_allocation mirror = { 0 };
 	struct btrfs_mkfs_config mkfs_cfg;
 	/* Options */
 	bool force_overwrite = false;
@@ -2431,6 +2432,11 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 raid_groups:
 	ret = create_raid_groups(trans, root, data_profile,
 			 metadata_profile, mixed, &allocation);
+	/* Reserve a first mirror chunk before bulk data can occupy the devices. */
+	if (!ret && whole_stripe)
+		ret = create_one_raid_group(trans, root,
+					    BTRFS_BLOCK_GROUP_DATA | BTRFS_BLOCK_GROUP_RAID1C3,
+					    &mirror);
 	if (ret) {
 		errno = -ret;
 		error("unable to create raid groups: %m");
@@ -2550,7 +2556,8 @@ raid_groups:
 	if (ret < 0)
 		goto out;
 
-	ret = cleanup_temp_chunks(fs_info, &allocation, data_profile,
+	ret = cleanup_temp_chunks(fs_info, &allocation,
+				  data_profile | (whole_stripe ? BTRFS_BLOCK_GROUP_RAID1C3 : 0),
 				  metadata_profile, metadata_profile);
 	if (ret < 0) {
 		errno = -ret;
@@ -2584,7 +2591,10 @@ raid_groups:
 		if (allocation.data)
 			printf("  Data:             %-8s %16s\n",
 				btrfs_group_profile_str(data_profile),
-				pretty_size(allocation.data));
+			       pretty_size(allocation.data - mirror.data));
+		if (mirror.data)
+			printf("  Data:             %-8s %16s\n", "RAID1C3",
+			       pretty_size(mirror.data));
 		if (allocation.metadata)
 			printf("  Metadata:         %-8s %16s\n",
 				btrfs_group_profile_str(metadata_profile),
