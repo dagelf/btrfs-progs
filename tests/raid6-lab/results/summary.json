@@ -1,0 +1,915 @@
+{
+  "final_kernel_qemu_cases": 165,
+  "stock_compatibility_boots": 1,
+  "stock_guest_kernel": "7.3.7-arch1-1",
+  "release_status": "experimental, new filesystems only",
+  "groups": {
+    "final-functional": {
+      "manifest": {
+        "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+        "initrd_sha256": "be2492a49a3cb4be1365d5b220c86e46eb561b55b5e93af47b6345bc51b80684",
+        "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+        "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+        "qemu": "QEMU emulator version 11.1.4",
+        "accel": "kvm",
+        "host": "7.2.8-arch1-2",
+        "phases": [
+          "functional"
+        ]
+      },
+      "cases": [
+        {
+          "name": "functional-4",
+          "status": "pass",
+          "seconds": 44.17
+        },
+        {
+          "name": "functional-5",
+          "status": "pass",
+          "seconds": 44.03
+        },
+        {
+          "name": "functional-8",
+          "status": "pass",
+          "seconds": 43.1
+        }
+      ]
+    },
+    "final-crash": {
+      "manifest": {
+        "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+        "initrd_sha256": "be2492a49a3cb4be1365d5b220c86e46eb561b55b5e93af47b6345bc51b80684",
+        "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+        "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+        "qemu": "QEMU emulator version 11.1.4",
+        "accel": "kvm",
+        "host": "7.2.8-arch1-2",
+        "phases": [
+          "crash"
+        ]
+      },
+      "cases": [
+        {
+          "name": "seed",
+          "status": "pass",
+          "seconds": 1.48
+        },
+        {
+          "name": "power-cut-after-fsync",
+          "status": "pass",
+          "seconds": 1.51
+        },
+        {
+          "name": "acked-loss-none",
+          "status": "pass",
+          "seconds": 1.98
+        },
+        {
+          "name": "acked-loss-0",
+          "status": "pass",
+          "seconds": 2.19
+        },
+        {
+          "name": "acked-loss-1",
+          "status": "pass",
+          "seconds": 1.74
+        },
+        {
+          "name": "acked-loss-2",
+          "status": "pass",
+          "seconds": 1.96
+        },
+        {
+          "name": "acked-loss-3",
+          "status": "pass",
+          "seconds": 2.31
+        },
+        {
+          "name": "acked-loss-01",
+          "status": "pass",
+          "seconds": 1.87
+        },
+        {
+          "name": "acked-loss-02",
+          "status": "pass",
+          "seconds": 1.8
+        },
+        {
+          "name": "acked-loss-03",
+          "status": "pass",
+          "seconds": 2.12
+        },
+        {
+          "name": "acked-loss-12",
+          "status": "pass",
+          "seconds": 1.69
+        },
+        {
+          "name": "acked-loss-13",
+          "status": "pass",
+          "seconds": 1.77
+        },
+        {
+          "name": "acked-loss-23",
+          "status": "pass",
+          "seconds": 1.76
+        },
+        {
+          "name": "ack-writable-remount",
+          "status": "pass",
+          "seconds": 1.56
+        },
+        {
+          "name": "power-cut-during-write",
+          "status": "pass",
+          "seconds": 1.65
+        },
+        {
+          "name": "inflight-loss-01",
+          "status": "pass",
+          "seconds": 1.37
+        },
+        {
+          "name": "inflight-loss-02",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "inflight-loss-03",
+          "status": "pass",
+          "seconds": 1.46
+        },
+        {
+          "name": "inflight-loss-12",
+          "status": "pass",
+          "seconds": 1.5
+        },
+        {
+          "name": "inflight-loss-13",
+          "status": "pass",
+          "seconds": 1.62
+        },
+        {
+          "name": "inflight-loss-23",
+          "status": "pass",
+          "seconds": 2.04
+        },
+        {
+          "name": "rowcut-00-loss-01",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-00-loss-02",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "rowcut-00-loss-03",
+          "status": "pass",
+          "seconds": 1.37
+        },
+        {
+          "name": "rowcut-00-loss-12",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-00-loss-13",
+          "status": "pass",
+          "seconds": 1.47
+        },
+        {
+          "name": "rowcut-00-loss-23",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-01-loss-01",
+          "status": "pass",
+          "seconds": 1.64
+        },
+        {
+          "name": "rowcut-01-loss-02",
+          "status": "pass",
+          "seconds": 2.52
+        },
+        {
+          "name": "rowcut-01-loss-03",
+          "status": "pass",
+          "seconds": 2.19
+        },
+        {
+          "name": "rowcut-01-loss-12",
+          "status": "pass",
+          "seconds": 1.88
+        },
+        {
+          "name": "rowcut-01-loss-13",
+          "status": "pass",
+          "seconds": 1.57
+        },
+        {
+          "name": "rowcut-01-loss-23",
+          "status": "pass",
+          "seconds": 1.69
+        },
+        {
+          "name": "rowcut-02-loss-01",
+          "status": "pass",
+          "seconds": 1.97
+        },
+        {
+          "name": "rowcut-02-loss-02",
+          "status": "pass",
+          "seconds": 2.14
+        },
+        {
+          "name": "rowcut-02-loss-03",
+          "status": "pass",
+          "seconds": 2.05
+        },
+        {
+          "name": "rowcut-02-loss-12",
+          "status": "pass",
+          "seconds": 1.89
+        },
+        {
+          "name": "rowcut-02-loss-13",
+          "status": "pass",
+          "seconds": 1.66
+        },
+        {
+          "name": "rowcut-02-loss-23",
+          "status": "pass",
+          "seconds": 1.46
+        },
+        {
+          "name": "rowcut-03-loss-01",
+          "status": "pass",
+          "seconds": 1.31
+        },
+        {
+          "name": "rowcut-03-loss-02",
+          "status": "pass",
+          "seconds": 1.57
+        },
+        {
+          "name": "rowcut-03-loss-03",
+          "status": "pass",
+          "seconds": 1.52
+        },
+        {
+          "name": "rowcut-03-loss-12",
+          "status": "pass",
+          "seconds": 1.58
+        },
+        {
+          "name": "rowcut-03-loss-13",
+          "status": "pass",
+          "seconds": 1.62
+        },
+        {
+          "name": "rowcut-03-loss-23",
+          "status": "pass",
+          "seconds": 1.47
+        },
+        {
+          "name": "rowcut-04-loss-01",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-04-loss-02",
+          "status": "pass",
+          "seconds": 1.29
+        },
+        {
+          "name": "rowcut-04-loss-03",
+          "status": "pass",
+          "seconds": 1.49
+        },
+        {
+          "name": "rowcut-04-loss-12",
+          "status": "pass",
+          "seconds": 1.78
+        },
+        {
+          "name": "rowcut-04-loss-13",
+          "status": "pass",
+          "seconds": 2.35
+        },
+        {
+          "name": "rowcut-04-loss-23",
+          "status": "pass",
+          "seconds": 1.87
+        },
+        {
+          "name": "rowcut-05-loss-01",
+          "status": "pass",
+          "seconds": 1.46
+        },
+        {
+          "name": "rowcut-05-loss-02",
+          "status": "pass",
+          "seconds": 1.65
+        },
+        {
+          "name": "rowcut-05-loss-03",
+          "status": "pass",
+          "seconds": 1.71
+        },
+        {
+          "name": "rowcut-05-loss-12",
+          "status": "pass",
+          "seconds": 1.36
+        },
+        {
+          "name": "rowcut-05-loss-13",
+          "status": "pass",
+          "seconds": 1.48
+        },
+        {
+          "name": "rowcut-05-loss-23",
+          "status": "pass",
+          "seconds": 1.47
+        },
+        {
+          "name": "rowcut-06-loss-01",
+          "status": "pass",
+          "seconds": 1.6
+        },
+        {
+          "name": "rowcut-06-loss-02",
+          "status": "pass",
+          "seconds": 1.34
+        },
+        {
+          "name": "rowcut-06-loss-03",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "rowcut-06-loss-12",
+          "status": "pass",
+          "seconds": 1.29
+        },
+        {
+          "name": "rowcut-06-loss-13",
+          "status": "pass",
+          "seconds": 1.36
+        },
+        {
+          "name": "rowcut-06-loss-23",
+          "status": "pass",
+          "seconds": 1.34
+        },
+        {
+          "name": "rowcut-07-loss-01",
+          "status": "pass",
+          "seconds": 1.46
+        },
+        {
+          "name": "rowcut-07-loss-02",
+          "status": "pass",
+          "seconds": 1.42
+        },
+        {
+          "name": "rowcut-07-loss-03",
+          "status": "pass",
+          "seconds": 1.4
+        },
+        {
+          "name": "rowcut-07-loss-12",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "rowcut-07-loss-13",
+          "status": "pass",
+          "seconds": 1.3
+        },
+        {
+          "name": "rowcut-07-loss-23",
+          "status": "pass",
+          "seconds": 1.33
+        },
+        {
+          "name": "rowcut-08-loss-01",
+          "status": "pass",
+          "seconds": 1.24
+        },
+        {
+          "name": "rowcut-08-loss-02",
+          "status": "pass",
+          "seconds": 1.3
+        },
+        {
+          "name": "rowcut-08-loss-03",
+          "status": "pass",
+          "seconds": 1.32
+        },
+        {
+          "name": "rowcut-08-loss-12",
+          "status": "pass",
+          "seconds": 1.29
+        },
+        {
+          "name": "rowcut-08-loss-13",
+          "status": "pass",
+          "seconds": 1.43
+        },
+        {
+          "name": "rowcut-08-loss-23",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "rowcut-09-loss-01",
+          "status": "pass",
+          "seconds": 1.19
+        },
+        {
+          "name": "rowcut-09-loss-02",
+          "status": "pass",
+          "seconds": 1.33
+        },
+        {
+          "name": "rowcut-09-loss-03",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "rowcut-09-loss-12",
+          "status": "pass",
+          "seconds": 1.34
+        },
+        {
+          "name": "rowcut-09-loss-13",
+          "status": "pass",
+          "seconds": 1.21
+        },
+        {
+          "name": "rowcut-09-loss-23",
+          "status": "pass",
+          "seconds": 1.35
+        },
+        {
+          "name": "rowcut-0a-loss-01",
+          "status": "pass",
+          "seconds": 1.29
+        },
+        {
+          "name": "rowcut-0a-loss-02",
+          "status": "pass",
+          "seconds": 1.27
+        },
+        {
+          "name": "rowcut-0a-loss-03",
+          "status": "pass",
+          "seconds": 1.34
+        },
+        {
+          "name": "rowcut-0a-loss-12",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-0a-loss-13",
+          "status": "pass",
+          "seconds": 1.52
+        },
+        {
+          "name": "rowcut-0a-loss-23",
+          "status": "pass",
+          "seconds": 1.43
+        },
+        {
+          "name": "rowcut-0b-loss-01",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "rowcut-0b-loss-02",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "rowcut-0b-loss-03",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "rowcut-0b-loss-12",
+          "status": "pass",
+          "seconds": 1.3
+        },
+        {
+          "name": "rowcut-0b-loss-13",
+          "status": "pass",
+          "seconds": 1.35
+        },
+        {
+          "name": "rowcut-0b-loss-23",
+          "status": "pass",
+          "seconds": 1.25
+        },
+        {
+          "name": "rowcut-0c-loss-01",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-0c-loss-02",
+          "status": "pass",
+          "seconds": 1.57
+        },
+        {
+          "name": "rowcut-0c-loss-03",
+          "status": "pass",
+          "seconds": 1.43
+        },
+        {
+          "name": "rowcut-0c-loss-12",
+          "status": "pass",
+          "seconds": 1.31
+        },
+        {
+          "name": "rowcut-0c-loss-13",
+          "status": "pass",
+          "seconds": 1.33
+        },
+        {
+          "name": "rowcut-0c-loss-23",
+          "status": "pass",
+          "seconds": 1.22
+        },
+        {
+          "name": "rowcut-0d-loss-01",
+          "status": "pass",
+          "seconds": 1.25
+        },
+        {
+          "name": "rowcut-0d-loss-02",
+          "status": "pass",
+          "seconds": 1.31
+        },
+        {
+          "name": "rowcut-0d-loss-03",
+          "status": "pass",
+          "seconds": 1.32
+        },
+        {
+          "name": "rowcut-0d-loss-12",
+          "status": "pass",
+          "seconds": 1.44
+        },
+        {
+          "name": "rowcut-0d-loss-13",
+          "status": "pass",
+          "seconds": 1.26
+        },
+        {
+          "name": "rowcut-0d-loss-23",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "rowcut-0e-loss-01",
+          "status": "pass",
+          "seconds": 1.29
+        },
+        {
+          "name": "rowcut-0e-loss-02",
+          "status": "pass",
+          "seconds": 1.32
+        },
+        {
+          "name": "rowcut-0e-loss-03",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "rowcut-0e-loss-12",
+          "status": "pass",
+          "seconds": 1.43
+        },
+        {
+          "name": "rowcut-0e-loss-13",
+          "status": "pass",
+          "seconds": 1.49
+        },
+        {
+          "name": "rowcut-0e-loss-23",
+          "status": "pass",
+          "seconds": 1.38
+        },
+        {
+          "name": "rowcut-0f-loss-01",
+          "status": "pass",
+          "seconds": 1.49
+        },
+        {
+          "name": "rowcut-0f-loss-02",
+          "status": "pass",
+          "seconds": 1.51
+        },
+        {
+          "name": "rowcut-0f-loss-03",
+          "status": "pass",
+          "seconds": 1.41
+        },
+        {
+          "name": "rowcut-0f-loss-12",
+          "status": "pass",
+          "seconds": 1.33
+        },
+        {
+          "name": "rowcut-0f-loss-13",
+          "status": "pass",
+          "seconds": 1.44
+        },
+        {
+          "name": "rowcut-0f-loss-23",
+          "status": "pass",
+          "seconds": 1.38
+        },
+        {
+          "name": "supercut-00",
+          "status": "pass",
+          "seconds": 1.31
+        },
+        {
+          "name": "supercut-01",
+          "status": "pass",
+          "seconds": 1.32
+        },
+        {
+          "name": "supercut-02",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "supercut-03",
+          "status": "pass",
+          "seconds": 1.39
+        },
+        {
+          "name": "supercut-04",
+          "status": "pass",
+          "seconds": 1.38
+        },
+        {
+          "name": "supercut-05",
+          "status": "pass",
+          "seconds": 1.35
+        },
+        {
+          "name": "supercut-06",
+          "status": "pass",
+          "seconds": 1.24
+        },
+        {
+          "name": "supercut-07",
+          "status": "pass",
+          "seconds": 1.27
+        },
+        {
+          "name": "supercut-08",
+          "status": "pass",
+          "seconds": 1.31
+        },
+        {
+          "name": "supercut-09",
+          "status": "pass",
+          "seconds": 1.44
+        },
+        {
+          "name": "supercut-0a",
+          "status": "pass",
+          "seconds": 1.34
+        },
+        {
+          "name": "supercut-0b",
+          "status": "pass",
+          "seconds": 1.35
+        },
+        {
+          "name": "supercut-0c",
+          "status": "pass",
+          "seconds": 1.27
+        },
+        {
+          "name": "supercut-0d",
+          "status": "pass",
+          "seconds": 1.26
+        },
+        {
+          "name": "supercut-0e",
+          "status": "pass",
+          "seconds": 1.32
+        },
+        {
+          "name": "supercut-0f",
+          "status": "pass",
+          "seconds": 1.51
+        }
+      ]
+    },
+    "final-fault": {
+      "manifest": {
+        "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+        "initrd_sha256": "be2492a49a3cb4be1365d5b220c86e46eb561b55b5e93af47b6345bc51b80684",
+        "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+        "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+        "qemu": "QEMU emulator version 11.1.4",
+        "accel": "kvm",
+        "host": "7.2.8-arch1-2",
+        "phases": [
+          "faults"
+        ]
+      },
+      "cases": [
+        {
+          "name": "hotremove",
+          "status": "pass",
+          "seconds": 2.03
+        },
+        {
+          "name": "reopen-after-removal",
+          "status": "pass",
+          "seconds": 1.98
+        },
+        {
+          "name": "supererror",
+          "status": "pass",
+          "seconds": 2.57
+        },
+        {
+          "name": "plain",
+          "status": "pass",
+          "seconds": 2.45
+        }
+      ]
+    },
+    "final-misc": {
+      "manifest": {
+        "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+        "initrd_sha256": "be2492a49a3cb4be1365d5b220c86e46eb561b55b5e93af47b6345bc51b80684",
+        "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+        "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+        "qemu": "QEMU emulator version 11.1.4",
+        "accel": "kvm",
+        "host": "7.2.8-arch1-2",
+        "phases": [
+          "maintenance",
+          "extended",
+          "overwrite"
+        ]
+      },
+      "cases": [
+        {
+          "name": "encoded-mmap-sparse-quota",
+          "status": "pass",
+          "seconds": 3.42
+        },
+        {
+          "name": "edit-base-snapshot",
+          "status": "pass",
+          "seconds": 2.04
+        },
+        {
+          "name": "cut-editdirty",
+          "status": "pass",
+          "seconds": 1.66
+        },
+        {
+          "name": "editdirty-loss-01",
+          "status": "pass",
+          "seconds": 1.62
+        },
+        {
+          "name": "editdirty-loss-02",
+          "status": "pass",
+          "seconds": 1.67
+        },
+        {
+          "name": "editdirty-loss-03",
+          "status": "pass",
+          "seconds": 1.8
+        },
+        {
+          "name": "editdirty-loss-12",
+          "status": "pass",
+          "seconds": 1.79
+        },
+        {
+          "name": "editdirty-loss-13",
+          "status": "pass",
+          "seconds": 1.64
+        },
+        {
+          "name": "editdirty-loss-23",
+          "status": "pass",
+          "seconds": 1.48
+        },
+        {
+          "name": "cut-editack",
+          "status": "pass",
+          "seconds": 1.42
+        },
+        {
+          "name": "editack-loss-01",
+          "status": "pass",
+          "seconds": 1.25
+        },
+        {
+          "name": "editack-loss-02",
+          "status": "pass",
+          "seconds": 1.28
+        },
+        {
+          "name": "editack-loss-03",
+          "status": "pass",
+          "seconds": 1.4
+        },
+        {
+          "name": "editack-loss-12",
+          "status": "pass",
+          "seconds": 1.46
+        },
+        {
+          "name": "editack-loss-13",
+          "status": "pass",
+          "seconds": 1.7
+        },
+        {
+          "name": "editack-loss-23",
+          "status": "pass",
+          "seconds": 1.84
+        },
+        {
+          "name": "maintenance",
+          "status": "pass",
+          "seconds": 2.5
+        },
+        {
+          "name": "repair",
+          "status": "pass",
+          "seconds": 1.74
+        },
+        {
+          "name": "replace",
+          "status": "pass",
+          "seconds": 2.05
+        },
+        {
+          "name": "enospc",
+          "status": "pass",
+          "seconds": 10.07
+        },
+        {
+          "name": "ioerror",
+          "status": "pass",
+          "seconds": 2.62
+        },
+        {
+          "name": "concurrent",
+          "status": "pass",
+          "seconds": 3.81
+        }
+      ]
+    },
+    "final-primary": {
+      "manifest": {
+        "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+        "initrd_sha256": "6a44d442fb185d76b4fa71cf1e49f8da4c76ddd67634bee7b507c08c77afb569",
+        "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+        "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+        "qemu": "QEMU emulator version 11.1.4",
+        "accel": "kvm",
+        "host": "7.2.8-arch1-2",
+        "phases": [
+          "primary"
+        ]
+      },
+      "cases": [
+        {
+          "name": "primary-error-baseline",
+          "status": "pass",
+          "seconds": 2.31
+        },
+        {
+          "name": "primary-super-write-error",
+          "status": "pass",
+          "seconds": 2.18
+        },
+        {
+          "name": "read-after-primary-error",
+          "status": "pass",
+          "seconds": 1.56
+        }
+      ]
+    }
+  }
+}

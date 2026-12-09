@@ -1,0 +1,22 @@
+{
+  "kernel_commit": "64a147e2e6ed6ff009dfd8c0bf352852da7e43e9",
+  "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+  "formatter_commit": "b441721ceefcd4a5e0e6a00e2e69982e14134b74",
+  "fstests_commit": "d07dca72d2455f4ba8c660ad4c008541ccccb707",
+  "tools": {
+    "fsx": "fe6a36377117dc5282a86df42782713d0bc232e74c06a8d204df5d2a0b444c63",
+    "fsstress": "359dcc4c114e5aed34ddd5a0f94a1eb6062e905260d6120fdfe215156bf3e3fb",
+    "sqlite3": "7d374a7a203d9705633c167dbdf0bd2163435117fec11a66cddce70b8bc4271c"
+  },
+  "sqlite_version": "3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6alt1 (64-bit)",
+  "inputs": {
+    "base_initramfs_sha256": "be2492a49a3cb4be1365d5b220c86e46eb561b55b5e93af47b6345bc51b80684",
+    "vm_trace_seeds": [
+      12001,
+      12002,
+      12003
+    ],
+    "sqlite_seed": 2609
+  },
+  "format": "4 KiB sectors, default mkfs 7.3 format, experimental whole-row flag, data RAID6 and metadata RAID1C3"
+}

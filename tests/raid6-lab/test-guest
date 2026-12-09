@@ -1,0 +1,301 @@
+#!/bin/sh
+set -eu
+fail() { echo "TEST FAILED $*"; exit 1; }
+expect_fail() { if "$@"; then fail "unexpected success $*"; fi; }
+mountfs() { mount -t btrfs -o "$1,max_inline=0" /dev/vda /mnt; }
+scan() {
+ for d in /dev/vd?; do
+   if [ "$mode" = replace ] && [ "$d" = /dev/vde ]; then continue; fi
+   btrfs device scan "$d"
+ done
+}
+digest() { sha256sum "$1" | cut -d' ' -f1; }
+verify() { (cd /mnt && sha256sum -c SHA256SUMS); }
+cd /
+scan
+case "$mode" in
+editrecover|editacked)
+ expect_fail mountfs rw,degraded
+ mountfs ro,degraded
+ cd /mnt
+ cmp /test-pattern snap/data
+ cp /test-pattern /tmp/edited
+ dd if=/test-pattern of=/tmp/edited bs=4096 skip=9 seek=1 count=1 conv=notrunc
+ if [ "$mode" = editacked ]; then cmp /tmp/edited sub/data
+ elif ! cmp -s /tmp/edited sub/data; then cmp /test-pattern sub/data; fi
+ cd /; umount /mnt
+ exit 0;;
+legacy)
+ expect_fail mountfs rw
+ mountfs ro
+ umount /mnt
+ exit 0;;
+recover|replay|ackrecover|ackreplay)
+ if [ "$mode" = replay ] || [ "$mode" = ackreplay ]; then mountfs rw; else mountfs ro,degraded; fi
+ verify
+ if [ "$mode" = ackrecover ] || [ "$mode" = ackreplay ] || [ -e /mnt/acked ]; then
+   cmp /test-pattern /mnt/acked
+ fi
+ umount /mnt
+ exit 0;;
+esac
+if [ "$mode" = ioerror ] || [ "$mode" = supererror ]; then
+ sectors=$(cat /sys/block/vda/size)
+ dmsetup --noudevsync create fault --table "0 $sectors linear /dev/vda 0"
+ btrfs device scan --forget
+ btrfs device scan /dev/dm-0 /dev/vdb /dev/vdc /dev/vdd
+ mount -t btrfs -o max_inline=0 /dev/dm-0 /mnt
+else
+ mountfs rw
+fi
+cd /mnt
+case "$mode" in
+primaryerror)
+ verify
+ expect_fail dd if=/test-pattern of=after bs=4K count=1 conv=fsync
+ dmesg | grep -qi 'lost super block write due to IO error'
+ cd /; umount /mnt;;
+plain)
+ dd if=/test-pattern of=tiny bs=4K count=1 conv=fsync
+ btrfs filesystem sync .
+ btrfs filesystem df . > /tmp/profiles
+ grep -q 'Data, RAID6' /tmp/profiles
+ if grep -q 'Data, RAID1C3' /tmp/profiles; then fail "ordinary fs acquired mixed profiles"; fi
+ dd if=/test-pattern of=/tmp/tiny bs=4K count=1
+ cd /; umount /mnt; mountfs rw; cmp /mnt/tiny /tmp/tiny; umount /mnt;;
+hotremove)
+ cp /test-pattern keeper
+ fsync keeper
+ sha256sum keeper > SHA256SUMS
+ btrfs filesystem sync .
+ echo 1 > /sys/bus/pci/devices/0000:00:08.0/remove
+ [ ! -e /sys/block/vdd ]
+ expect_fail dd if=/test-pattern of=after bs=4K count=1 conv=fsync
+ cd /; umount /mnt;;
+supererror)
+ cp /test-pattern keeper
+ sha256sum keeper > SHA256SUMS
+ btrfs filesystem sync .
+ dmsetup --noudevsync suspend --noflush fault
+ dmsetup --noudevsync reload fault --table "0 128 linear /dev/vda 0
+128 8 flakey /dev/vda 128 0 3600 1 error_writes
+136 $((sectors-136)) linear /dev/vda 136"
+ dmsetup --noudevsync resume fault
+ expect_fail dd if=/test-pattern of=after bs=4K count=1 conv=fsync
+ dmsetup --noudevsync suspend --noflush fault
+ dmsetup --noudevsync reload fault --table "0 $sectors linear /dev/vda 0"
+ dmsetup --noudevsync resume fault
+ cd /; umount /mnt
+ mount -t btrfs -o ro /dev/dm-0 /mnt
+ verify
+ umount /mnt;;
+editbase)
+ btrfs subvolume create sub
+ cp /test-pattern sub/data
+ fsync sub/data
+ extents sub/data raid6
+ btrfs subvolume snapshot -r sub snap
+ btrfs filesystem sync .
+ cd /; umount /mnt;;
+editack|editdirty)
+ dd if=/test-pattern of=sub/data bs=4096 skip=9 seek=1 count=1 conv=notrunc
+ if [ "$mode" = editack ]; then
+   fsync sub/data
+   extents sub/data mixed
+   echo 'LAB EDIT ACK'
+ else
+   echo 'LAB EDIT DIRTY'
+   fsync sub/data
+ fi
+ read -r wait_for_host;;
+extended)
+ encoded encoded-data < /encoded-frame
+ cmp /encoded-plain encoded-data
+ extents encoded-data raid1c3
+ cp /test-pattern mapped
+ fsync mapped
+ extents mapped raid6
+ xfs_io -c 'mmap -rw 0 128k' -c 'mwrite -S 88 4000 300' -c 'msync -s' mapped
+ cp /test-pattern /tmp/expected
+ head -c 300 /dev/zero | tr '\000' X | dd of=/tmp/expected bs=1 seek=4000 conv=notrunc
+ cmp /tmp/expected mapped
+ extents mapped mixed
+ cp /test-pattern ragged
+ truncate -s 131073 ragged
+ printf X | dd of=ragged bs=1 seek=262146 conv=notrunc,fsync
+ head -c 131073 /test-pattern > /tmp/ragged
+ truncate -s 262146 /tmp/ragged
+ printf X >> /tmp/ragged
+ cmp /tmp/ragged ragged
+ btrfs quota enable .
+ btrfs qgroup show .
+ sha256sum encoded-data mapped ragged > SHA256SUMS
+ btrfs filesystem sync .
+ cd /; umount /mnt
+ mountfs rw; verify; umount /mnt;;
+seed)
+ # Keep both an independently owned parity allocation and a mirrored extent.
+ dd if=/dev/urandom of=large bs=192K count=16 conv=fsync
+ extents large raid6
+ dd if=/dev/urandom of=small bs=4096 count=1 conv=fsync
+ extents small raid1c3
+ sha256sum large small > SHA256SUMS
+ sync
+ cd /; umount /mnt;;
+functional)
+ width=$(((count-2)*65536))
+ btrfs subvolume create sub
+ dd if=/dev/urandom of=sub/data bs="$width" count=8 conv=fsync
+ extents sub/data raid6
+ dd if=/dev/urandom of=sub/short bs=4K count=1 conv=fsync
+ extents sub/short raid1c3 > /tmp/owner
+ read profile start length pos < /tmp/owner
+ cp sub/data /tmp/old
+ cp sub/short /tmp/small
+ btrfs subvolume snapshot -r sub snap
+ dd if=/dev/urandom of=sub/data bs=4K count=1 seek=2 conv=notrunc,fsync
+ extents sub/data mixed
+ cmp snap/data /tmp/old
+ rm sub/short
+ btrfs filesystem sync .
+ cmp snap/short /tmp/small
+ [ "$(extents . refs "$start" "$length")" -ge 1 ]
+ btrfs subvolume delete snap
+ btrfs subvolume sync .
+ btrfs filesystem sync .
+ [ "$(extents . refs "$start" "$length")" -eq 0 ]
+ echo "CHECK last snapshot released mirror extent"
+ dd if=/dev/urandom of=tail bs=4K count=$((width/4096+1)) conv=fsync
+ extents tail mixed
+ dd if=/dev/urandom of=direct bs=128K count=5 oflag=direct conv=fsync
+ extents direct raid1c3
+ fallocate -l 512K prealloc
+ extents prealloc raid1c3
+ dd if=/dev/urandom of=prealloc bs=4K count=1 conv=notrunc,fsync
+ touch nocow
+ chattr +C nocow
+ dd if=/dev/urandom of=nocow bs=4K count=1 conv=fsync
+ extents nocow raid1c3
+ xfs_io -f -c 'reflink sub/data 65536 0 65536' clone
+ [ "$(stat -c %s clone)" = 65536 ]
+ xfs_io -c 'fpunch 131072 65536' sub/data
+ truncate -s 135168 sub/data
+ extents clone any
+ btrfs property set sub compression zstd
+ dd if=/dev/zero of=sub/compressed bs=128K count=4 conv=fsync
+ extents sub/compressed raid1c3
+ sha256sum sub/data tail direct prealloc nocow clone sub/compressed > SHA256SUMS
+ sync
+ expect_fail btrfs balance start -dconvert=raid6 .
+ expect_fail mount -t btrfs -o remount,rw,nobarrier /dev/vda /mnt
+ btrfs scrub start -B .
+ verify
+ cd /; umount /mnt
+ mountfs rw; verify; umount /mnt;;
+replace)
+ dd if=/dev/urandom of=before bs=128K count=12 conv=fsync
+ sha256sum before > SHA256SUMS
+ sync
+ btrfs replace start -B 4 /dev/vde .
+ verify
+ btrfs scrub start -B .
+ cd /; umount /mnt; mountfs rw; verify; umount /mnt;;
+repair)
+ dd if=/dev/urandom of=before bs=128K count=8 conv=fsync
+ extents before layout > /tmp/columns
+ sha256sum before > SHA256SUMS
+ sync
+ cd /; umount /mnt
+ # Independently damage P and Q in the same vertical stripe of a committed allocation.
+ while read label col devid offset bytes; do
+   [ "$label" = COLUMN ] || continue
+   [ "$col" -ge 2 ] || continue
+   case "$devid" in 1) target=vda;; 2) target=vdb;; 3) target=vdc;; 4) target=vdd;; *) exit 1;; esac
+   dd if="/dev/$target" of="/tmp/orig$col" bs=4096 count=1 skip=$((offset/4096))
+   dd if=/dev/zero of="/dev/$target" bs=4096 count=1 seek=$((offset/4096)) conv=notrunc,fsync
+ done < /tmp/columns
+ mountfs rw
+ btrfs scrub start -B /mnt
+ verify
+ umount /mnt
+ while read label col devid offset bytes; do
+   [ "$label" = COLUMN ] || continue
+   [ "$col" -ge 2 ] || continue
+   case "$devid" in 1) target=vda;; 2) target=vdb;; 3) target=vdc;; 4) target=vdd;; *) exit 1;; esac
+   dd if="/dev/$target" of=/tmp/fixed bs=4096 count=1 skip=$((offset/4096))
+   cmp /tmp/fixed "/tmp/orig$col"
+ done < /tmp/columns;;
+maintenance)
+ dd if=/dev/urandom of=before bs=128K count=16 conv=fsync
+ extents before raid6
+ sha256sum before > SHA256SUMS
+ btrfs filesystem sync .
+ btrfs balance start -dprofiles=raid6 .
+ extents before raid1c3
+ verify
+ btrfs scrub start -B .
+ cd /; umount /mnt; mountfs rw; verify; umount /mnt;;
+enospc)
+ dd if=/dev/urandom of=keeper bs=128K count=8 conv=fsync
+ sha256sum keeper > SHA256SUMS
+ sync
+ # Fill the allocation space with DIO (three copies). Keep an independent oracle.
+ expect_fail dd if=/dev/zero of=fill bs=4M count=1024 oflag=direct conv=fsync
+ verify
+ rm -f fill
+ btrfs filesystem sync .
+ dd if=/dev/urandom of=again bs=4K count=1 conv=fsync
+ extents again raid1c3
+ verify
+ cd /; umount /mnt;;
+ioerror)
+ dd if=/dev/urandom of=keeper bs=128K count=8 conv=fsync
+ sha256sum keeper > SHA256SUMS
+ sync
+ dmsetup --noudevsync suspend --noflush fault
+ dmsetup --noudevsync reload fault --table "0 $sectors flakey /dev/vda 0 0 3600 1 error_writes"
+ dmsetup --noudevsync resume fault
+ expect_fail dd if=/dev/urandom of=failing bs=128K count=16 conv=fsync
+ dmsetup --noudevsync suspend --noflush fault
+ dmsetup --noudevsync reload fault --table "0 $sectors linear /dev/vda 0"
+ dmsetup --noudevsync resume fault
+ cd /; umount /mnt
+ mount -t btrfs -o ro /dev/dm-0 /mnt
+ verify
+ umount /mnt;;
+concurrent)
+ dd if=/dev/urandom of=seed bs=128K count=12 conv=fsync
+ cp seed /tmp/seed
+ btrfs subvolume create sub
+ for i in 0 1 2 3 4 5; do
+   (for j in 1 2 3 4; do
+      cp /tmp/seed sub/f$i
+      fsync sub/f$i
+      truncate -s 131073 sub/f$i
+      dd if=/tmp/seed of=sub/f$i bs=4K count=9 conv=notrunc,fsync
+    done) &
+   eval "worker$i=$!"
+ done
+ for i in 0 1 2 3 4 5; do eval "wait \$worker$i"; done
+ for i in 0 1 2 3 4 5; do
+   head -c 131073 /tmp/seed > /tmp/short
+   cmp /tmp/short sub/f$i
+   extents sub/f$i any
+ done
+ btrfs scrub start -B .
+ cd /; umount /mnt;;
+ack)
+ cp /test-pattern acked
+ fsync acked
+ fsync .
+ extents acked raid6
+ extents acked layout
+ echo "LAB ACK"
+ # Host removes power at this line without a filesystem unmount.
+ read -r wait_for_host;;
+midwrite)
+ dd if=/test-pattern of=inflight bs=192K conv=fsync
+ echo "LAB INFLIGHT"
+ while :; do dd if=/test-pattern of=inflight bs=192K conv=notrunc,fsync; done;;
+*) fail "unknown mode $mode";;
+esac

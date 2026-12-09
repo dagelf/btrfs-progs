@@ -1,0 +1,1021 @@
+{
+  "layouts": [
+    {
+      "devices": 4,
+      "role": "ordinary",
+      "free_run_gain": 96,
+      "mappings": {
+        "initial": {
+          "raid6": 1,
+          "raid1c3": 0
+        },
+        "gen1": {
+          "raid6": 451,
+          "raid1c3": 487
+        },
+        "gen2": {
+          "raid6": 797,
+          "raid1c3": 939
+        },
+        "gen3": {
+          "raid6": 1074,
+          "raid1c3": 1368
+        }
+      },
+      "free_runs": {
+        "before": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 214695936,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 513540096,
+            "length": 436207616,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 949747712,
+            "length": 436207616,
+            "runs": 1
+          }
+        ],
+        "holes": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 214695936,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 513540096,
+            "length": 436207616,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 949747712,
+            "length": 436207616,
+            "runs": 97
+          }
+        ],
+        "aged": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 214695936,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 513540096,
+            "length": 436207616,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 949747712,
+            "length": 436207616,
+            "runs": 98
+          },
+          {
+            "profile": "other",
+            "start": 1385955328,
+            "length": 252313600,
+            "runs": 39
+          }
+        ],
+        "fuzzed": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 214695936,
+            "runs": 3
+          },
+          {
+            "profile": "raid6",
+            "start": 513540096,
+            "length": 436207616,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 949747712,
+            "length": 436207616,
+            "runs": 98
+          },
+          {
+            "profile": "other",
+            "start": 1385955328,
+            "length": 252313600,
+            "runs": 42
+          }
+        ]
+      },
+      "fsx": [
+        {
+          "seed": 40001,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 62,
+            "mapwrite": 43,
+            "copy_range": 65,
+            "zero_range": 49,
+            "dedupe_range": 51,
+            "skip": 315,
+            "read": 113,
+            "write": 103,
+            "mapread": 60,
+            "punch_hole": 48,
+            "truncate": 65,
+            "clone_range": 50
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 40002,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 60,
+            "mapwrite": 65,
+            "copy_range": 61,
+            "zero_range": 51,
+            "dedupe_range": 35,
+            "skip": 300,
+            "read": 101,
+            "write": 111,
+            "mapread": 63,
+            "punch_hole": 52,
+            "truncate": 62,
+            "clone_range": 63
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 40003,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 45,
+            "mapwrite": 46,
+            "copy_range": 58,
+            "zero_range": 60,
+            "dedupe_range": 41,
+            "skip": 299,
+            "read": 116,
+            "write": 121,
+            "mapread": 65,
+            "punch_hole": 54,
+            "truncate": 54,
+            "clone_range": 65
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 40004,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 58,
+            "mapwrite": 54,
+            "copy_range": 45,
+            "zero_range": 52,
+            "dedupe_range": 45,
+            "skip": 322,
+            "read": 115,
+            "write": 108,
+            "mapread": 54,
+            "punch_hole": 62,
+            "truncate": 54,
+            "clone_range": 55
+          },
+          "unlogged": 0
+        }
+      ],
+      "recoveries": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "wal_bytes": 197792
+    },
+    {
+      "devices": 5,
+      "role": "ordinary",
+      "free_run_gain": 93,
+      "mappings": {
+        "initial": {
+          "raid6": 1,
+          "raid1c3": 0
+        },
+        "gen1": {
+          "raid6": 451,
+          "raid1c3": 487
+        },
+        "gen2": {
+          "raid6": 797,
+          "raid1c3": 939
+        },
+        "gen3": {
+          "raid6": 1074,
+          "raid1c3": 1368
+        }
+      },
+      "free_runs": {
+        "before": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 322043904,
+            "runs": 1
+          },
+          {
+            "profile": "other",
+            "start": 620888064,
+            "length": 536870912,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 1157758976,
+            "length": 454950912,
+            "runs": 1
+          }
+        ],
+        "holes": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 322043904,
+            "runs": 1
+          },
+          {
+            "profile": "other",
+            "start": 620888064,
+            "length": 536870912,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 1157758976,
+            "length": 454950912,
+            "runs": 94
+          }
+        ],
+        "aged": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 322043904,
+            "runs": 1
+          },
+          {
+            "profile": "other",
+            "start": 620888064,
+            "length": 536870912,
+            "runs": 39
+          },
+          {
+            "profile": "raid6",
+            "start": 1157758976,
+            "length": 454950912,
+            "runs": 95
+          }
+        ],
+        "fuzzed": [
+          {
+            "profile": "raid6",
+            "start": 298844160,
+            "length": 322043904,
+            "runs": 1
+          },
+          {
+            "profile": "other",
+            "start": 620888064,
+            "length": 536870912,
+            "runs": 39
+          },
+          {
+            "profile": "raid6",
+            "start": 1157758976,
+            "length": 454950912,
+            "runs": 95
+          },
+          {
+            "profile": "other",
+            "start": 1612709888,
+            "length": 276824064,
+            "runs": 2
+          }
+        ]
+      },
+      "fsx": [
+        {
+          "seed": 50001,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 58,
+            "mapwrite": 57,
+            "copy_range": 46,
+            "zero_range": 51,
+            "dedupe_range": 39,
+            "skip": 301,
+            "read": 116,
+            "write": 134,
+            "mapread": 61,
+            "punch_hole": 55,
+            "truncate": 59,
+            "clone_range": 47
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 50002,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 67,
+            "mapwrite": 52,
+            "copy_range": 56,
+            "zero_range": 53,
+            "dedupe_range": 49,
+            "skip": 307,
+            "read": 137,
+            "write": 109,
+            "mapread": 49,
+            "punch_hole": 45,
+            "truncate": 56,
+            "clone_range": 44
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 50003,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 63,
+            "mapwrite": 57,
+            "copy_range": 54,
+            "zero_range": 48,
+            "dedupe_range": 45,
+            "skip": 308,
+            "read": 111,
+            "write": 114,
+            "mapread": 63,
+            "punch_hole": 52,
+            "truncate": 61,
+            "clone_range": 48
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 50004,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 61,
+            "mapwrite": 51,
+            "copy_range": 46,
+            "zero_range": 49,
+            "dedupe_range": 52,
+            "skip": 326,
+            "read": 119,
+            "write": 119,
+            "mapread": 59,
+            "punch_hole": 55,
+            "truncate": 44,
+            "clone_range": 43
+          },
+          "unlogged": 0
+        }
+      ],
+      "recoveries": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "wal_bytes": 197792
+    },
+    {
+      "devices": 4,
+      "role": "pressure",
+      "free_run_gain": 96,
+      "mappings": {
+        "initial": {
+          "raid6": 1,
+          "raid1c3": 0
+        },
+        "gen1": {
+          "raid6": 451,
+          "raid1c3": 487
+        },
+        "gen2": {
+          "raid6": 797,
+          "raid1c3": 939
+        },
+        "gen3": {
+          "raid6": 1074,
+          "raid1c3": 1368
+        }
+      },
+      "free_runs": {
+        "before": [
+          {
+            "profile": "raid6",
+            "start": 101974016,
+            "length": 134217728,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 236191744,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 471072768,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "other",
+            "start": 705953792,
+            "length": 153878528,
+            "runs": 1
+          }
+        ],
+        "holes": [
+          {
+            "profile": "raid6",
+            "start": 101974016,
+            "length": 134217728,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 236191744,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 471072768,
+            "length": 234881024,
+            "runs": 97
+          },
+          {
+            "profile": "other",
+            "start": 705953792,
+            "length": 153878528,
+            "runs": 1
+          }
+        ],
+        "reclaimed": [
+          {
+            "profile": "raid6",
+            "start": 101974016,
+            "length": 134217728,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 236191744,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 471072768,
+            "length": 234881024,
+            "runs": 97
+          },
+          {
+            "profile": "other",
+            "start": 705953792,
+            "length": 153878528,
+            "runs": 1
+          }
+        ],
+        "aged": [
+          {
+            "profile": "raid6",
+            "start": 101974016,
+            "length": 134217728,
+            "runs": 2
+          },
+          {
+            "profile": "raid6",
+            "start": 236191744,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 471072768,
+            "length": 234881024,
+            "runs": 98
+          },
+          {
+            "profile": "other",
+            "start": 705953792,
+            "length": 153878528,
+            "runs": 39
+          }
+        ],
+        "fuzzed": [
+          {
+            "profile": "raid6",
+            "start": 101974016,
+            "length": 134217728,
+            "runs": 4
+          },
+          {
+            "profile": "raid6",
+            "start": 236191744,
+            "length": 234881024,
+            "runs": 1
+          },
+          {
+            "profile": "raid6",
+            "start": 471072768,
+            "length": 234881024,
+            "runs": 98
+          },
+          {
+            "profile": "other",
+            "start": 705953792,
+            "length": 153878528,
+            "runs": 33
+          }
+        ]
+      },
+      "fsx": [
+        {
+          "seed": 140001,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 54,
+            "mapwrite": 53,
+            "copy_range": 56,
+            "zero_range": 60,
+            "dedupe_range": 41,
+            "skip": 323,
+            "read": 109,
+            "write": 104,
+            "mapread": 55,
+            "punch_hole": 52,
+            "truncate": 57,
+            "clone_range": 60
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 140002,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 59,
+            "mapwrite": 62,
+            "copy_range": 57,
+            "zero_range": 60,
+            "dedupe_range": 38,
+            "skip": 302,
+            "read": 100,
+            "write": 125,
+            "mapread": 53,
+            "punch_hole": 54,
+            "truncate": 58,
+            "clone_range": 56
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 140003,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 62,
+            "mapwrite": 63,
+            "copy_range": 68,
+            "zero_range": 62,
+            "dedupe_range": 52,
+            "skip": 277,
+            "read": 121,
+            "write": 91,
+            "mapread": 51,
+            "punch_hole": 61,
+            "truncate": 67,
+            "clone_range": 49
+          },
+          "unlogged": 0
+        },
+        {
+          "seed": 140004,
+          "iterations": 1024,
+          "recorded": {
+            "fallocate": 56,
+            "mapwrite": 49,
+            "copy_range": 50,
+            "zero_range": 65,
+            "dedupe_range": 51,
+            "skip": 297,
+            "read": 122,
+            "write": 123,
+            "mapread": 53,
+            "punch_hole": 58,
+            "truncate": 58,
+            "clone_range": 42
+          },
+          "unlogged": 0
+        }
+      ],
+      "recoveries": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "wal_bytes": 197792,
+      "physical_usage": {
+        "filled": {
+          "used": 1616674816,
+          "capacity": 2147483648
+        },
+        "aged": {
+          "used": 1448599552,
+          "capacity": 2147483648
+        }
+      },
+      "namespace": "bfbbf96f6d58d95ce6e0058fd749a1c406e228a4269a5b13542983f69a190e88 196 78",
+      "retry_enospc": [
+        [
+          "51",
+          "1616674816",
+          "2147483648"
+        ]
+      ],
+      "reclaimed_mirrored_logical_bytes": 37748736,
+      "fsstress_distinct_logged_iterations": 768,
+      "fsstress_reported_errors": {
+        "rmdir errno 39": 27
+      }
+    }
+  ],
+  "runs": [
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "112b92dea7d0b037f15901e436331aaae099b448640c773c50df911db7ccbb49",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "load-4",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-all",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-01",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-02",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-03",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-12",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-13",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-23",
+          "status": "pass"
+        },
+        {
+          "name": "load-5",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-all",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-01",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-02",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-03",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-04",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-12",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-13",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-14",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-23",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-24",
+          "status": "pass"
+        },
+        {
+          "name": "recover-5-34",
+          "status": "pass"
+        }
+      ],
+      "widths": [
+        4,
+        5
+      ],
+      "elapsed_seconds": 470.68,
+      "cpu_seconds": 101.842,
+      "complete": true,
+      "role": "ordinary"
+    },
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "f1b1cfacbf25e0e10727ab5c3560857d9fe2df2c3c778c47fda90b4a8308ac81",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "verify-after-overwrite-enospc",
+          "status": "pass"
+        },
+        {
+          "name": "plain-fill-control",
+          "status": "pass"
+        },
+        {
+          "name": "load-4",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-all",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-01",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-02",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-03",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-12",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-13",
+          "status": "pass"
+        },
+        {
+          "name": "recover-4-23",
+          "status": "pass"
+        }
+      ],
+      "widths": [
+        4
+      ],
+      "pressure": true,
+      "elapsed_seconds": 273.32,
+      "cpu_seconds": 64.426,
+      "complete": true,
+      "role": "pressure"
+    }
+  ],
+  "prior_trials": [
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "598a2f91293d2eae629b15099fd7420799276b6d60ef9326930ceec01d89fae9",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "load-4",
+          "status": "fail",
+          "error": "guest failed or timed out: runs/aging-v5/load-4.log: b'89888\\r\\n   /dev/vdc\\t 301989888\\r\\n   /dev/vdd\\t 301989888\\r\\n\\r\\nData,RAID1C3: Size:153878528, Used:151781376 (98.64%)\\r\\n   /dev/vda\\t 153878528\\r\\n   /dev/vdb\\t 153878528\\r\\n   /dev/vdd\\t 153878528\\r\\n\\r\\nMetadata,RAID1C3: Size:71565312, Used:1130496 (1.58%)\\r\\n   /dev/vdb\\t  71565312\\r\\n   /dev/vdc\\t  71565312\\r\\n   /dev/vdd\\t  71565312\\r\\n\\r\\nSystem,RAID1C3: Size:8388608, Used:16384 (0.20%)\\r\\n   /dev/vdb\\t   8388608\\r\\n   /dev/vdc\\t   8388608\\r\\n   /dev/vdd\\t   8388608\\r\\n\\r\\nUnallocated:\\r\\n   /dev/vda\\t  81002496\\r\\n   /dev/vdb\\t   1048576\\r\\n   /dev/vdc\\t 154927104\\r\\n   /dev/vdd\\t   1048576\\r\\nCHECK FAILED ballast fsync\\r\\nLAB FAIL agedpressure\\r\\n'"
+        }
+      ],
+      "widths": [
+        4
+      ],
+      "pressure": true,
+      "elapsed_seconds": 32.984,
+      "cpu_seconds": 7.864,
+      "used": 1616674816,
+      "capacity": 2147483648,
+      "unallocated": 238026752,
+      "file": 51,
+      "classification": "capacity-limit"
+    },
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "f34b20fa53154467df271360f5409c2b4fd7e5a837c7fdb4b724f9bfc7aa322c",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "verify-original-enospc",
+          "status": "fail",
+          "error": "guest failed or timed out: runs/aging-v6/verify-original-enospc.log: b\"Scanning for btrfs filesystems on '/dev/vda'\\r\\nScanning for btrfs filesystems on '/dev/vdb'\\r\\nScanning for btrfs filesystems on '/dev/vdc'\\r\\nScanning for btrfs filesystems on '/dev/vdd'\\r\\nmount: mounting /dev/vda on /mnt failed: Invalid argument\\r\\nLAB FAIL agedfullcheck-51\\r\\n\""
+        }
+      ],
+      "widths": [
+        4
+      ],
+      "pressure": true,
+      "elapsed_seconds": 7.12,
+      "cpu_seconds": 1.768,
+      "classification": "harness-mount-option"
+    },
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "1734d758c94cf83377e50cd5a5883fe65e86b6b0e58856fb195d7d16bf3cec1e",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "verify-original-enospc",
+          "status": "fail",
+          "error": "guest failed or timed out: runs/aging-v7/verify-original-enospc.log: b\"Scanning for btrfs filesystems on '/dev/vda'\\r\\nScanning for btrfs filesystems on '/dev/vdb'\\r\\nScanning for btrfs filesystems on '/dev/vdc'\\r\\nScanning for btrfs filesystems on '/dev/vdd'\\r\\nsha256sum: unrecognized option: check\\r\\nBusyBox v1.36.1-4.1 multi-call binary.\\r\\n\\r\\nUsage: sha256sum [-c[sw]] [FILE]...\\r\\n\\r\\nPrint or check SHA256 checksums\\r\\n\\r\\n\\t-c\\tCheck sums against list in FILEs\\r\\n\\t-s\\tDon't output anything, status code shows success\\r\\n\\t-w\\tWarn about improperly formatted checksum lines\\r\\nLAB FAIL agedfullcheck-51\\r\\n\""
+        }
+      ],
+      "widths": [
+        4
+      ],
+      "pressure": true,
+      "elapsed_seconds": 7.547,
+      "cpu_seconds": 1.898,
+      "classification": "harness-checksum-option"
+    },
+    {
+      "kernel_sha256": "0bb912f6d883ee863b87848d482e8e49815b084f1d73f9a3449aad2631e4fd8c",
+      "initrd_sha256": "90606c72f761724dd314e6a8e76a7143959ea3758ca06183381220bd7955c17e",
+      "mkfs_sha256": "abee1af9102bfb31f6ea5e9b5a18985fe8e19998b2f61d8cbaad5b9af34d553f",
+      "qemu": "QEMU emulator version 11.1.4",
+      "accel": "kvm",
+      "guest_cpus": 1,
+      "quota": "25000 100000",
+      "nice": 15,
+      "cases": [
+        {
+          "name": "verify-original-enospc",
+          "status": "pass"
+        },
+        {
+          "name": "load-4",
+          "status": "fail",
+          "error": "guest failed or timed out: runs/aging-v8/load-4.log: b'7\\r\\nCannot read termcap database;\\r\\nusing dumb terminal settings.\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nfsync: No space left on device\\r\\nLAB FAIL agedpressure\\r\\n'"
+        }
+      ],
+      "widths": [
+        4
+      ],
+      "pressure": true,
+      "elapsed_seconds": 143.915,
+      "cpu_seconds": 29.514,
+      "used": 1616723968,
+      "capacity": 2147483648,
+      "unallocated": 238026752,
+      "file": 51,
+      "classification": "partial-overwrite-enospc"
+    }
+  ],
+  "verified_fill_files": 50,
+  "plain_used": 1742159872,
+  "plain_size": 2147483648,
+  "cpu_seconds": 207.312,
+  "elapsed_seconds": 935.566
+}
