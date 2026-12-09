@@ -18,6 +18,7 @@ for arg in ('kernel', 'mkfs', 'guest', 'output'):
     parser.add_argument(arg, type=Path)
 parser.add_argument('devices', type=int, choices=(4, 5))
 parser.add_argument('--candidate', action='store_true')
+parser.add_argument('--seed-mirror', action='store_true', help='replay the earlier pressure-test setup')
 args = parser.parse_args()
 group = Path('/sys/fs/cgroup') / Path('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
 quota, period = (group / 'cpu.max').read_text().split()
@@ -34,6 +35,8 @@ started, cpu_start = time.monotonic(), cpu()
 result = dict(kernel=sha(args.kernel), mkfs=sha(args.mkfs), guest=sha(args.guest),
               devices=args.devices, bytes_per_device=512*1024**2, quota=[quota, period],
               guest_vcpus=1, nice=os.getpriority(os.PRIO_PROCESS, 0), cases=[])
+if args.seed_mirror:
+    result['seed_mirror'] = True
 def save():
     result.update(elapsed_seconds=round(time.monotonic()-started, 3),
                   cpu_seconds=round((cpu()-cpu_start)/1e6, 3))
@@ -65,7 +68,8 @@ for i in range(args.devices):
 with (run/'mkfs.log').open('wb') as log:
     subprocess.run([args.mkfs.resolve(), '--experimental-raid6-whole-stripe', '-K',
                     '-d', 'raid6', '-m', 'raid1c3', *disks], stdout=log, stderr=subprocess.STDOUT, check=True)
-load = case('fill', 'fill', disks, cut='HEADROOM CUT')
+suffix = '-seed' if args.seed_mirror else ''
+load = case('fill', 'fill' + suffix, disks, cut='HEADROOM CUT')
 first = int(re.search(r'^FIRST_ENOSPC (\d+)$', load, re.M)[1])
 ack = int(re.search(r'^ACK_GENERATIONS ([0-3])$', load, re.M)[1])
 result.update(acknowledged_bulk_files=first-1, acknowledged_vm_generations=ack,
@@ -76,7 +80,7 @@ if args.candidate:
     losses.extend(itertools.combinations(range(args.devices), 2))
 for lost in losses:
     name = 'verify-' + (''.join(map(str, lost)) or 'all')
-    verified = case(name, f'verify-{ack}-{first-1}', [p for i,p in enumerate(disks) if i not in lost])
+    verified = case(name, f'verify-{ack}-{first-1}{suffix}', [p for i,p in enumerate(disks) if i not in lost])
     if f'VERIFIED {first-1} 192 {ack}' not in verified:
         raise RuntimeError('Missing content verification in '+name)
     sizes = list(map(int,re.search(r'^BULK_BYTES (\d+) (\d+)$', verified, re.M).groups()))
