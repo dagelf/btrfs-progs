@@ -494,6 +494,7 @@ static const char * const mkfs_usage[] = {
 	OPTLINE("", "FLAGS is one of:"),
 	OPTLINE("", "- nodatacow - disable data CoW, implies nodatasum for regular files"),
 	OPTLINE("", "- nodatasum - disable data checksum only"),
+	OPTLINE("--experimental-raid6-whole-stripe", "require the experimental whole-stripe writer (new filesystems only)"),
 	OPTLINE("--reflink", "(with --rootdir) write file data by cloning ranges"),
 	OPTLINE("--shrink", "(with --rootdir) shrink the filled filesystem to minimal size"),
 	OPTLINE("-K, --nodiscard", "do not perform whole device TRIM"),
@@ -1516,6 +1517,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 	int i;
 	bool ssd = false;
 	bool shrink_rootdir = false, do_reflink = false;
+	bool whole_stripe = false;
 	u64 source_dir_size = 0;
 	u64 min_dev_size;
 	u64 shrink_size;
@@ -1562,6 +1564,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 		int c;
 		enum {
 			GETOPT_VAL_SHRINK = GETOPT_VAL_FIRST,
+			GETOPT_VAL_WHOLE_STRIPE,
 			GETOPT_VAL_CHECKSUM,
 			GETOPT_VAL_GLOBAL_ROOTS,
 			GETOPT_VAL_DEVICE_UUID,
@@ -1583,6 +1586,7 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 			{ "sectorsize", required_argument, NULL, 's' },
 			{ "data", required_argument, NULL, 'd' },
 			{ "version", no_argument, NULL, 'V' },
+			{ "experimental-raid6-whole-stripe", no_argument, NULL, GETOPT_VAL_WHOLE_STRIPE },
 			{ "rootdir", required_argument, NULL, 'r' },
 			{ "subvol", required_argument, NULL, 'u' },
 			{ "inode-flags", required_argument, NULL, GETOPT_VAL_INODE_FLAGS },
@@ -1754,6 +1758,9 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 				break;
 			case GETOPT_VAL_DEVICE_UUID:
 				strncpy_null(dev_uuid, optarg, sizeof(dev_uuid));
+				break;
+			case GETOPT_VAL_WHOLE_STRIPE:
+				whole_stripe = true;
 				break;
 			case GETOPT_VAL_SHRINK:
 				shrink_rootdir = true;
@@ -1967,6 +1974,18 @@ int BOX_MAIN(mkfs)(int argc, char **argv)
 	 */
 	if (mixed)
 		features.incompat_flags |= BTRFS_FEATURE_INCOMPAT_MIXED_GROUPS;
+
+	if (whole_stripe &&
+	    (data_profile != BTRFS_BLOCK_GROUP_RAID6 ||
+	     metadata_profile != BTRFS_BLOCK_GROUP_RAID1C3 || device_count < 4 ||
+	     source_dir || mixed || opt_zoned ||
+	     (features.incompat_flags & (BTRFS_FEATURE_INCOMPAT_REMAP_TREE |
+					 BTRFS_FEATURE_INCOMPAT_RAID_STRIPE_TREE |
+					 BTRFS_FEATURE_INCOMPAT_ZONED)))) {
+		error("whole-stripe mode requires an empty conventional filesystem, 4+ devices, -d raid6 -m raid1c3, and no remap or stripe tree");
+		ret = 1;
+		goto error;
+	}
 
 	if ((data_profile | metadata_profile) & BTRFS_BLOCK_GROUP_RAID56_MASK) {
 		features.incompat_flags |= BTRFS_FEATURE_INCOMPAT_RAID56;
@@ -2623,6 +2642,13 @@ raid_groups:
 	 * The filesystem is now fully set up, commit the remaining changes and
 	 * fix the signature as the last step before closing the devices.
 	 */
+	if (whole_stripe) {
+		u64 flags = btrfs_super_compat_ro_flags(fs_info->super_copy);
+
+		btrfs_set_super_compat_ro_flags(fs_info->super_copy,
+			flags | BTRFS_FEATURE_COMPAT_RO_RAID6_WHOLE_STRIPE);
+		pr_default("Experimental whole-stripe RAID6 writer required.\n");
+	}
 	fs_info->finalize_on_close = 1;
 out:
 	close_ret = close_ctree(root);
